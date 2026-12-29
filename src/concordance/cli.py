@@ -1,18 +1,18 @@
-"""concordance command line.
+"""horizon command line.
 
-  concordance ingest RAW_DIR                 validate WRDS exports into the lake
-  concordance permnos MEMBERSHIP_FILE         PERMNO list for the CRSP web-form upload
-  concordance link-customers                  point-in-time supplier -> customer links
-  concordance run STRATEGY.py --start --end   run all engines, reconcile, validate, report
-  concordance backtest REQUEST.json           the same, driven by a JSON request (docs/RUN_API.md)
-  concordance intraday --bars --signals        reconcile minute-bar signal execution
-  concordance reproduce RUN_DIR               re-run a saved run and check it matches
-  concordance diagnose RUN_DIR                where and why engines stopped agreeing
-  concordance validate STRATEGY.py            check a strategy file against the contract
-  concordance formalize IDEA.txt -o SPEC.json  plain-language idea -> StrategySpec (AI)
-  concordance author SPEC.json --out DIR      StrategySpec -> validated strategy.py (AI)
-  concordance demo                            the pipeline on synthetic data (no WRDS)
-  concordance capabilities                    what can be tested, as JSON (for coordinators)
+  horizon ingest RAW_DIR                 validate WRDS exports into the lake
+  horizon permnos MEMBERSHIP_FILE         PERMNO list for the CRSP web-form upload
+  horizon link-customers                  point-in-time supplier -> customer links
+  horizon run STRATEGY.py --start --end   run all engines, reconcile, validate, report
+  horizon backtest REQUEST.json           the same, driven by a JSON request (docs/RUN_API.md)
+  horizon intraday --bars --signals        reconcile minute-bar signal execution
+  horizon reproduce RUN_DIR               re-run a saved run and check it matches
+  horizon diagnose RUN_DIR                where and why engines stopped agreeing
+  horizon validate STRATEGY.py            check a strategy file against the contract
+  horizon formalize IDEA.txt -o SPEC.json  plain-language idea -> StrategySpec (AI)
+  horizon author SPEC.json --out DIR      StrategySpec -> validated strategy.py (AI)
+  horizon demo                            the pipeline on synthetic data (no WRDS)
+  horizon capabilities                    what can be tested, as JSON (for coordinators)
 """
 
 from __future__ import annotations
@@ -31,6 +31,7 @@ from concordance.api import ENGINES, reproduce, run_backtest
 
 ALIASES = {"ref": "reference", "vbt": "vectorbt", "naut": "nautilus"}
 REPO = Path(__file__).resolve().parents[2]
+DEMO_STRATEGY = REPO / "examples" / "swing_pullback.py"
 
 
 def cmd_intraday(a):
@@ -265,12 +266,21 @@ def cmd_capabilities(a):
     print(json.dumps(capabilities(a.lake), indent=2))
 
 
-def cmd_demo(a):
+def demo_panel():
+    """The demo's synthetic market. Its first sessions only feed the strategy's lookback, so
+    they are marked as warm-up and left out of the metrics, as `horizon run` does."""
+    from concordance.api import load_strategy
     from concordance.panel import build_panel
     from concordance.synthetic import random_long_frame
 
     panel = build_panel(random_long_frame(42, n_assets=40, n_sessions=400))
-    a.strategy, a.start, a.end = str(REPO / "examples" / "swing_pullback.py"), "x", "y"
+    panel.meta["warmup_sessions"] = load_strategy(DEMO_STRATEGY, {}).warmup()
+    return panel
+
+
+def cmd_demo(a):
+    panel = demo_panel()
+    a.strategy, a.start, a.end = str(DEMO_STRATEGY), "x", "y"
     a.params, a.lake, a.init_cash, a.program = None, None, 1e6, "demo"
     a.placebo, a.lookahead_cuts, a.unlock_lockbox = 0, 2, None
     req = _request_from_flags(a)

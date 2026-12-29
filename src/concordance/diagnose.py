@@ -1,4 +1,4 @@
-"""Why did engines disagree? `concordance diagnose RUN_DIR` reruns a saved run's engines and
+"""Why did engines disagree? `horizon diagnose RUN_DIR` reruns a saved run's engines and
 shows the first session where each engine stops agreeing with the reference.
 
 It reads the run's own request.json and strategy.py copy (like `reproduce`), so it works on

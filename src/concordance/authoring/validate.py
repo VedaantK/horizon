@@ -351,4 +351,4 @@ if __name__ == "__main__":
         out = _child(a["path"], a["params"], tuple(a["real"]) if a["real"] else None)
         print(json.dumps(out, default=str))
     else:
-        raise SystemExit("usage: concordance validate STRATEGY.py")
+        raise SystemExit("usage: horizon validate STRATEGY.py")

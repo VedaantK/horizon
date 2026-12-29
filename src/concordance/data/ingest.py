@@ -185,7 +185,7 @@ def _gap_exit_returns(df: pd.DataFrame, delist: pd.DataFrame | None
     exchange) is placed on the first blank row after the last priced row, so the panel ends
     that listing at the delisted value and force-sells it at the next session. The relisting
     row records whether its gap exit is known (`gap_exit_known`); unknown exits stay at the
-    last price, and `concordance run` warns when a strategy held one.
+    last price, and `horizon run` warns when a strategy held one.
     """
     df = df.copy()
     df["gap_exit_known"] = False

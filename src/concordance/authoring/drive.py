@@ -1,8 +1,8 @@
 """Have an AI coding tool (Claude Code or Codex CLI) implement a StrategySpec as a strategy
 file, then check it with the validator ourselves and send back any errors.
 
-    concordance author spec.json --tool claude --out candidates/my_idea_claude
-    concordance author spec.json --tool codex  --out candidates/my_idea_codex
+    horizon author spec.json --tool claude --out candidates/my_idea_claude
+    horizon author spec.json --tool codex  --out candidates/my_idea_codex
 
 Each tool runs headless in its own workspace holding only the spec, the contract and an
 example; it may edit files there and run the validator, nothing else. The tool's own claim

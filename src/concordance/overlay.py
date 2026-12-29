@@ -130,7 +130,7 @@ def crash_protection(returns: pd.Series, lake: Path, cost_bps: float,
     lake = Path(lake)
     path = lake / INDEX_FILE
     if not path.exists():
-        raise FileNotFoundError(f"{path} missing: run `concordance build-sp500`")
+        raise FileNotFoundError(f"{path} missing: run `horizon build-sp500`")
     idx = pd.read_parquet(path)
     index_ret = idx.set_index(pd.to_datetime(idx["date"]))["ret"]
     sessions = pd.DatetimeIndex(returns.index)

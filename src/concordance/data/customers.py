@@ -435,7 +435,7 @@ def _first_session_after(dates: pd.Series, sessions: pd.DatetimeIndex) -> pd.Ser
 
 
 def link_customers(lake: Path | None = None, review_path: Path | None = None) -> dict:
-    """`concordance link-customers`: build lake/customer_links.parquet and the review CSV.
+    """`horizon link-customers`: build lake/customer_links.parquet and the review CSV.
 
     The review CSV is both output and input: fill `decision` (accept / reject) and, when
     accepting, the `gvkey` to use; rerun to apply. Decisions already made are kept."""
@@ -550,7 +550,7 @@ def attach_customer_links(panel, lake: Path | None = None):
     path = lake / "customer_links.parquet"
     if not path.exists():
         raise FileNotFoundError("lake/customer_links.parquet is missing: run "
-                                "`concordance link-customers` first")
+                                "`horizon link-customers` first")
     frame = pd.read_parquet(path)
     permnos = panel.meta.get("permno", np.asarray(panel.assets))
     links = from_frame(frame, panel.sessions, np.asarray(permnos))
