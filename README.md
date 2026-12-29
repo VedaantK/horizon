@@ -1,5 +1,7 @@
 # Horizon
 
+[![CI](https://github.com/VedaantK/horizon/actions/workflows/ci.yml/badge.svg)](https://github.com/VedaantK/horizon/actions/workflows/ci.yml)
+
 **A backtest result counts only when independent engines agree.**
 
 Most backtests that look great are wrong, usually because of a subtle bug: the strategy quietly
