@@ -133,7 +133,7 @@ def ingest_daily_us(raw_dir: Path, lake: Path, batch: int = 1500) -> dict:
         raise IngestError(f"no crsp_daily export in {raw_dir}")
     delist_path = lake / "crsp_delist_us.parquet"
     if not delist_path.exists():
-        raise IngestError("ingest the all-stock delistings first (concordance ingest-us)")
+        raise IngestError("ingest the all-stock delistings first (horizon ingest-us)")
     delist = pd.read_parquet(delist_path)
     staging = lake / "_staging_crsp_daily_us.parquet"
     stats = _stage(paths, staging)

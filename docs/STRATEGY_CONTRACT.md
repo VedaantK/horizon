@@ -4,8 +4,8 @@ A Horizon strategy is **one Python file**. This page is everything an author (hu
 AI) needs to write one that the backtester will run. Check a file with:
 
 ```bash
-concordance validate strategy.py            # synthetic markets, ~15 s
-concordance validate strategy.py --real 2015-01-01:2016-12-31   # plus real CRSP data
+horizon validate strategy.py            # synthetic markets, ~15 s
+horizon validate strategy.py --real 2015-01-01:2016-12-31   # plus real CRSP data
 ```
 
 `"ok": true` means the file follows this contract. It says nothing about whether the

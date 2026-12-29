@@ -19,21 +19,21 @@ doesn't depend on the model being careful; three deterministic pieces enforce it
 idea.txt ──formalize──▶ spec.json ──(you answer open_questions)──▶ author ──▶ strategy.py
                          schema-checked                                   validated
                                                                              │
-                     review.md ◀── metrics ◀── concordance backtest ◀───────┘
+                     review.md ◀── metrics ◀── horizon backtest ◀───────┘
 ```
 
 ## Commands
 
 ```bash
 # 1. Idea -> spec. Read open_questions / inferred_defaults / unsupported before going on.
-concordance formalize idea.txt -o work/spec.json --tool claude
+horizon formalize idea.txt -o work/spec.json --tool claude
 
 # 2. Spec -> validated strategy, once per tool, each in its own workspace.
-concordance author work/spec.json --tool claude --out candidates/idea_claude
-concordance author work/spec.json --tool codex  --out candidates/idea_codex
+horizon author work/spec.json --tool claude --out candidates/idea_claude
+horizon author work/spec.json --tool codex  --out candidates/idea_codex
 
 # 3. Backtest each candidate on the research period (never the lockbox).
-concordance backtest request.json -o runs/idea_claude_r1
+horizon backtest request.json -o runs/idea_claude_r1
 ```
 
 `author` refuses a spec with unanswered `open_questions` unless `--allow-open-questions` is

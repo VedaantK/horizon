@@ -1,4 +1,4 @@
-"""What Horizon can test, as data. `concordance capabilities` prints it as JSON.
+"""What Horizon can test, as data. `horizon capabilities` prints it as JSON.
 
 A coordinator (Atlas) builds its instructions to strategy authors from this instead of
 keeping its own copy. Limits are read from the code that enforces them; `not_supported`

@@ -1,4 +1,4 @@
-"""`concordance diagnose` (where engines stop agreeing) and `concordance capabilities`."""
+"""`horizon diagnose` (where engines stop agreeing) and `horizon capabilities`."""
 
 import dataclasses
 import json

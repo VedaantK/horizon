@@ -4,7 +4,7 @@ entry below the close, an 8% stop, a 10% take-profit and a 10-session time stop.
 Hypothesis: short-term overreaction in stocks that are in a long-term uptrend tends to
 partly reverse within days (short-horizon reversal conditional on trend).
 
-Run:  uv run concordance run examples/swing_pullback.py --start 2010-01-01 --end 2019-12-31
+Run:  uv run horizon run examples/swing_pullback.py --start 2010-01-01 --end 2019-12-31
 """
 
 import numpy as np

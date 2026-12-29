@@ -3,8 +3,8 @@
 One backtest = one JSON request in, one JSON result plus artifact files out.
 
 ```bash
-concordance backtest request.json -o runs/my_run      # exit code 0 only if status == "ok"
-concordance reproduce runs/my_run                      # re-run it and compare
+horizon backtest request.json -o runs/my_run      # exit code 0 only if status == "ok"
+horizon reproduce runs/my_run                      # re-run it and compare
 ```
 
 ```python

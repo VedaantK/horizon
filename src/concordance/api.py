@@ -4,7 +4,7 @@
     result = run_backtest({"strategy": {"path": "s.py"}, "data": {"start": ..., "end": ...}},
                           output_dir="runs/x")
 
-or `concordance backtest request.json -o runs/x`. The result always comes back as a dict
+or `horizon backtest request.json -o runs/x`. The result always comes back as a dict
 with a `status`; failures are reported, not raised, so a coordinator can act on them.
 See docs/RUN_API.md for the request and result fields.
 """

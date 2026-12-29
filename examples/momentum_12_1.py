@@ -1,7 +1,7 @@
 """12-1 momentum on S&P 500 members: hold the top decile by trailing 12-month total return
 skipping the most recent month, equal-weighted, rebalanced on the last session of each month.
 
-Run:  uv run concordance run examples/momentum_12_1.py --start 2000-01-01 --end 2021-12-31
+Run:  uv run horizon run examples/momentum_12_1.py --start 2000-01-01 --end 2021-12-31
 """
 
 import numpy as np

@@ -1,4 +1,4 @@
-UV ?= $(HOME)/.local/bin/uv
+UV ?= $(shell command -v uv || echo $(HOME)/.local/bin/uv)
 
 .PHONY: check test lint fmt hft-test
 
