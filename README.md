@@ -4,12 +4,14 @@
 
 **A backtest result counts only when independent engines agree.**
 
-Most backtests that look great are wrong, usually because of a subtle bug: the strategy quietly
-uses information it couldn't have had yet, stocks that went bankrupt are missing from the history,
-or trading costs are ignored. Horizon is built so those mistakes show up instead of becoming
-fake returns. The same strategy runs on independently written engines, and the result is rejected
-unless every fill, position and dollar of cash matches. Every result on my
-[research desk](https://vedaantk.github.io/research-desk/) was produced this way.
+## In plain English
+
+- **What it is:** a tool that checks whether a stock-trading idea would have worked in the past. That check is called a *backtest*.
+- **Why it matters:** backtests are easy to get wrong. A small bug can let a strategy "see the future", skip companies that went bankrupt, or ignore trading costs, and a bad idea ends up looking brilliant.
+- **How it works:** Horizon runs the same strategy through three separately built simulators. If they disagree on any trade or on the cash left over, the result is thrown out.
+- **Result:** it's the testing engine behind my [research desk](https://vedaantk.github.io/research-desk/), where I publish the ideas that failed as well as the ones that passed.
+
+## The engines
 
 Horizon runs every strategy through three engines and accepts the result only if
 their fills, positions, cash and equity reconcile:
